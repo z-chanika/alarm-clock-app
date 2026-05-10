@@ -17,15 +17,22 @@ export function AlarmForm({ onSubmit }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-6">
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3">新しいアラーム</p>
-      <div className="flex gap-2">
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5"
+      style={{ boxShadow: '0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)' }}
+    >
+      <p className="text-xs font-semibold text-indigo-300/70 uppercase tracking-widest mb-4">
+        新しいアラームを追加
+      </p>
+      <div className="flex gap-2.5">
         <input
           type="time"
           value={time}
           onChange={e => setTime(e.target.value)}
           required
-          className="border border-gray-200 rounded-lg px-3 py-2 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400/60 focus:border-indigo-400/60 focus:bg-white/15 transition-all cursor-pointer"
+          style={{ colorScheme: 'dark' }}
         />
         <input
           type="text"
@@ -33,14 +40,23 @@ export function AlarmForm({ onSubmit }: Props) {
           onChange={e => setLabel(e.target.value)}
           placeholder="ラベル（任意）"
           maxLength={30}
-          className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="flex-1 bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-indigo-400/60 focus:border-indigo-400/60 focus:bg-white/15 transition-all"
         />
         <button
           type="submit"
           disabled={!time}
-          className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="font-semibold text-sm px-5 py-2.5 rounded-xl transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+          style={
+            time
+              ? {
+                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                  boxShadow: '0 4px 15px rgba(99,102,241,0.4)',
+                  color: 'white',
+                }
+              : { background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' }
+          }
         >
-          追加
+          ＋ 追加
         </button>
       </div>
     </form>

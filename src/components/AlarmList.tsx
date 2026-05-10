@@ -12,9 +12,15 @@ export function AlarmList({ alarms, onToggle, onDelete }: Props) {
 
   if (sorted.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-400">
-        <p className="text-4xl mb-3">⏰</p>
-        <p className="text-sm">アラームがありません</p>
+      <div className="text-center py-16">
+        <div
+          className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4 text-4xl"
+          style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)' }}
+        >
+          ⏰
+        </div>
+        <p className="text-white/30 text-sm">アラームがありません</p>
+        <p className="text-white/20 text-xs mt-1">上のフォームから追加してください</p>
       </div>
     );
   }
